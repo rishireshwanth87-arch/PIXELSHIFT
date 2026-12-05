@@ -1,15 +1,30 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npm run build",
-  "outputDirectory": "client/dist",
+  "services": {
+    "client": {
+      "root": "client",
+      "framework": "vite",
+      "buildCommand": "npm run build -w @pixelshift/shared && npm run build -w @pixelshift/client"
+    },
+    "server": {
+      "root": "server",
+      "framework": "express",
+      "entrypoint": "dist/app.js",
+      "buildCommand": "npm run build -w @pixelshift/shared && npm run build -w @pixelshift/server"
+    }
+  },
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/api"
+      "destination": {
+        "service": "server"
+      }
     },
     {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": {
+        "service": "client"
+      }
     }
   ],
   "headers": [
