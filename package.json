@@ -1,0 +1,22 @@
+{
+  "name": "pixelshift",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PIXELSHIFT — Developer-focused visual website editor and frontend code-generation platform (Milestone 01).",
+  "workspaces": [
+    "packages/shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n shared,server,client -c cyan,green,blue \"npm run dev -w @pixelshift/shared\" \"npm run dev -w @pixelshift/server\" \"npm run dev -w @pixelshift/client\"",
+    "build": "npm run build -w @pixelshift/shared && npm run build -w @pixelshift/server && npm run build -w @pixelshift/client",
+    "typecheck": "npm run typecheck -w @pixelshift/shared && npm run typecheck -w @pixelshift/server && npm run typecheck -w @pixelshift/client",
+    "test": "npm run test -w @pixelshift/shared"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}
