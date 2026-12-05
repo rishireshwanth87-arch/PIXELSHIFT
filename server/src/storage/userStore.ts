@@ -4,7 +4,10 @@ import path from 'node:path';
 import { z } from 'zod';
 import { hashPassword, verifyPassword } from '../security/cryptoAuth.js';
 
-const DATA_DIR = path.resolve(process.cwd(), '.data');
+const DATA_DIR =
+  process.env.VERCEL === '1'
+    ? path.join('/tmp', '.pixelshift-data')
+    : path.resolve(process.cwd(), '.data');
 const USERS_FILE = path.join(DATA_DIR, 'users.json');
 
 const StoredUserSchema = z.object({

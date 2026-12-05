@@ -2,7 +2,10 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { PixelShiftDocumentSchema, type PixelShiftDocument } from '@pixelshift/shared';
 
-const DATA_DIR = path.resolve(process.cwd(), '.data');
+const DATA_DIR =
+  process.env.VERCEL === '1'
+    ? path.join('/tmp', '.pixelshift-data')
+    : path.resolve(process.cwd(), '.data');
 const PROJECTS_FILE = path.join(DATA_DIR, 'projects.json');
 
 export interface SavedProjectSummary {

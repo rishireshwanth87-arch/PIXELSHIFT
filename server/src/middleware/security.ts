@@ -42,7 +42,16 @@ export function csrfOriginGuard(allowedOrigin: string) {
     }
 
     const origin = req.headers.origin;
-    if (origin && origin !== allowedOrigin) {
+    const host = req.headers.host;
+    const sameOriginHttps = host ? `https://${host}` : null;
+    const sameOriginHttp = host ? `http://${host}` : null;
+
+    if (
+      origin &&
+      origin !== allowedOrigin &&
+      origin !== sameOriginHttps &&
+      origin !== sameOriginHttp
+    ) {
       res.status(403).json({ error: 'Forbidden: cross-origin request blocked by CSRF policy' });
       return;
     }
