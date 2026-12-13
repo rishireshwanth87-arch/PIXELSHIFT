@@ -10,7 +10,7 @@
       "root": "server",
       "framework": "express",
       "entrypoint": "dist/app.js",
-      "buildCommand": "npm run build -w @pixelshift/shared && npm run build -w @pixelshift/server"
+      "buildCommand": "npm run build -w @pixelshift/shared && npm run build -w @pixelshift/server && ../node_modules/.bin/esbuild src/app.ts --bundle --platform=node --format=cjs --outfile=dist/app.js"
     }
   },
   "rewrites": [
